@@ -4,7 +4,7 @@ const DOSYALAR = ['./', 'manifest.webmanifest', 'simge-192.png', ...["parca/p-as
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(DEPO).then((d) => d.addAll(DOSYALAR)));
+  e.waitUntil(caches.open(DEPO).then((d) => d.addAll(DOSYALAR.map((u) => new Request(u, { cache: 'no-cache' })))));
 });
 
 self.addEventListener('activate', (e) => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', (e) => {
   // Sayfa: önce internet (güncel olsun), yoksa saklanan. Parçalar: önce saklanan.
   e.respondWith(
     e.request.mode === 'navigate'
-      ? fetch(e.request).catch(() => caches.match('./'))
+      ? fetch(e.request, { cache: 'no-cache' }).catch(() => caches.match('./'))
       : caches.match(e.request).then((r) => r ?? fetch(e.request))
   );
 });

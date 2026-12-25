@@ -1,6 +1,6 @@
 // Site bir kez açıldıktan sonra internetsiz de çalışsın diye dosyaları telefonda saklar
-const DEPO = 'odevkolay-833b122f9e';
-const DOSYALAR = ['./', 'manifest.webmanifest', 'simge-192.png', ...["parca/p-asm-js-e5a6389e87.bin","parca/p-js-a7f8eff7cb.bin","parca/p-wasm-f0e49f07d5.bin","parca/p-stdlib-b79d1e1229.bin","parca/p-banka-de7fe7197d.bin","parca/p-yazi-88435b2168.bin"]];
+const DEPO = 'odevkolay-0748cf2cc5';
+const DOSYALAR = ['./', 'manifest.webmanifest', 'simge-192.png', ...["parca/p-asm-js-e5a6389e87.bin","parca/p-js-a7f8eff7cb.bin","parca/p-wasm-f0e49f07d5.bin","parca/p-stdlib-f9d31a28ad.bin","parca/p-banka-eb1c3cc8fe.bin","parca/p-yazi-eb4de75f71.bin"]];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
